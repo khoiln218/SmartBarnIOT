@@ -1,0 +1,58 @@
+name: SmartBarn
+version: 1
+author: Nhom 1
+
+# Biến trở: chỉ số khí ≈ position * 4095
+steps:
+  # T1: nhiệt độ mặc định 25 °C
+  - wait-serial: 'den=100 quat=0'
+
+  # T2: nóng dần
+  - set-control: { part-id: dht, name: temperature, value: 28 }
+  - wait-serial: 'T=28.0'
+  - wait-serial: 'den=50 quat=0'
+  - set-control: { part-id: dht, name: temperature, value: 29.5 }
+  - wait-serial: 'T=29.5'
+  - wait-serial: 'den=0 quat=0'
+  - set-control: { part-id: dht, name: temperature, value: 30.5 }
+  - wait-serial: 'T=30.5'
+  - wait-serial: 'den=0 quat=50'
+  - set-control: { part-id: dht, name: temperature, value: 32 }
+  - wait-serial: 'T=32.0'
+  - wait-serial: 'den=0 quat=100'
+
+  # T4: ô nhiễm (khoảng 1269), vùng giữ (1147), sạch (1024)
+  - set-control: { part-id: dht, name: temperature, value: 29.5 }
+  - wait-serial: 'T=29.5'
+  - wait-serial: 'den=0 quat=0'
+  - set-control: { part-id: mq135, name: position, value: 0.31 }
+  - wait-serial: 'den=0 quat=100 | O NHIEM'
+  - set-control: { part-id: mq135, name: position, value: 0.28 }
+  - delay: 3s
+  - wait-serial: 'den=0 quat=100 | O NHIEM'
+  - set-control: { part-id: mq135, name: position, value: 0.25 }
+  - wait-serial: 'den=0 quat=0'
+
+  # T5: thủ công
+  - write-serial: "manual\n"
+  - wait-serial: 'OK: manual'
+  - write-serial: "den 50\n"
+  - wait-serial: 'OK: den 50'
+  - write-serial: "quat 100\n"
+  - wait-serial: 'OK: quat 100'
+  - wait-serial: '[THU CONG]'
+  - wait-serial: 'den=50 quat=100'
+
+  # T8: mất mạng khi thủ công, sau 60 giây về tự động
+  - write-serial: "net off\n"
+  - wait-serial: 'OK: net off'
+  - wait-serial: 've che do tu dong'
+  - wait-serial: '[TU DONG]'
+  - wait-serial: 'den=0 quat=0'
+
+  # T9: lỗi cảm biến nhiệt
+  - set-control: { part-id: dht, name: temperature, value: 25 }
+  - wait-serial: 'den=100 quat=0'
+  - write-serial: "dht off\n"
+  - wait-serial: '(LOI)'
+  - wait-serial: 'den=0 quat=0'

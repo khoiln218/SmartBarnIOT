@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "author": "Nhom 1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -118,
+      "left": 192,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 90,
+      "left": 230,
+      "attrs": { "temperature": "25", "humidity": "60" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "mq135",
+      "top": -130,
+      "left": -171,
+      "attrs": { "value": "175" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "mq135label",
+      "top": -152,
+      "left": -185,
+      "attrs": { "text": "MQ135 (bien tro)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "heater",
+      "top": 34,
+      "left": -150,
+      "attrs": { "color": "orange" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "heaterlabel",
+      "top": 14,
+      "left": -160,
+      "attrs": { "text": "Den suoi" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 86.35,
+      "left": -105,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 177,
+      "left": -150,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "fanlabel",
+      "top": 158,
+      "left": -145,
+      "attrs": { "text": "Quat" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 229.35,
+      "left": -105,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+
+    ["oled:SCL", "esp:D22", "yellow", ["v-28", "h-115", "v173"]],
+    ["oled:SDA", "esp:D21", "blue", ["v-36", "h-133", "v210"]],
+    ["oled:GND", "esp:GND.1", "black", ["v-12", "h-80", "v272"]],
+    ["oled:VCC", "esp:3V3", "red", ["v-20", "h-97.5", "v290"]],
+
+    ["dht:VCC", "esp:3V3", "red", ["v10", "h-130", "v-55"]],
+    ["dht:SDA", "esp:D4", "green", ["v20", "h-69.5", "v-104"]],
+    ["dht:GND", "esp:GND.1", "black", ["v30", "h-119", "v-85"]],
+
+    ["mq135:VCC", "esp:3V3", "red", ["v16.5", "h237", "v205"]],
+    ["esp:D34", "mq135:SIG", "purple", ["h-25", "v-83", "h-112"]],
+    ["mq135:GND", "esp:GND.2", "black", ["v10", "h-33", "v201.5"]],
+
+    ["esp:D25", "r1:2", "orange", ["h-30"]],
+    ["r1:1", "heater:A", "orange", ["h-20"]],
+    ["heater:C", "esp:GND.2", "black", ["v8", "h-40", "v66"]],
+
+    ["esp:D26", "r2:2", "cyan", ["h-35", "v133.5"]],
+    ["r2:1", "fan:A", "cyan", ["h-20"]],
+    ["fan:C", "esp:GND.2", "black", ["v8", "h-40", "v-77"]]
+  ],
+  "dependencies": {}
+}
